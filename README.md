@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Premium Real Estate Website Template
 
-## Getting Started
+A premium, white-label luxury real estate website template for Nigerian real
+estate agencies. Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 ·
+Framer Motion · Lucide Icons.
 
-First, run the development server:
+> **Note:** All content is placeholder. No real company names, phone numbers,
+> emails, logos or addresses are used anywhere in this project.
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Rebranding Guide
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The template is built to be rebranded from **two files only**:
 
-## Learn More
+### 1. `data/site.ts` — brand identity
+Replace every placeholder in this file: company name, tagline, phone, email,
+address, WhatsApp number, Google Maps embed URL, social links and the
+Chatbase widget ID.
 
-To learn more about Next.js, take a look at the following resources:
+### 2. `app/globals.css` — color theme
+The luxury palette (deep green / black / white / gold) is defined as raw CSS
+variables at the top of the file — the single source of truth for every color
+on the site.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Property content
+Replace the fictional portfolio in `data/properties.ts`. Every property needs:
+`id, slug, title, price, type, status, location, city, description, bedrooms,
+bathrooms, area, yearBuilt, image, gallery, amenities, features, paymentPlan`.
+Placeholder images are hosted on Unsplash — swap for your own listings.
+`amenities` values map to icons in `components/properties/AmenityIcon.tsx`
+(unknown values fall back gracefully).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Features
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Home, Properties, Single Property, About and Contact pages
+- Full property filtering: search, type, bedrooms, location, price, status, sort
+- Property detail pages with gallery, overview, features, amenities, payment
+  plan, inspection request and related properties
+- Floating WhatsApp button + AI assistant widget
+  (`components/floating/ChatbaseWidget.tsx`). The Chatbase bot is configured
+  in `data/site.ts` → `chatbaseWidgetId` — swap the ID to change bots.
+- Inspection and contact forms (connect to your backend / CRM — marked in code)
+- Animated sections, count-up statistics and scroll reveals (Framer Motion)
+- SEO: metadata, sitemap.xml and robots.txt
+- Deploy-ready for Vercel

@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
+/* ════════════════════════════════════════════════════════════════════════
+   THEME — SINGLE SOURCE OF TRUTH
+   ────────────────────────────────────────────────────────────────────────
+   To rebrand this template, edit ONLY the raw CSS variables below.
+   Every color used across the site flows from these values.
+
+   Luxury palette: deep green / black / white / gold
+   ════════════════════════════════════════════════════════════════════════ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand — deep green */
+  --primary: #102f21;
+  --primary-dark: #0a2117;
+  --primary-deep: #071510;
+
+  /* Neutrals */
+  --ink: #0c0e0c;
+  --paper: #ffffff;
+  --cream: #f7f5f0;
+  --sand: #ede8de;
+
+  /* Accent — gold */
+  --gold: #c6a15b;
+  --gold-light: #e6d3a8;
+  --gold-dark: #a17f3c;
+
+  /* Supporting */
+  --muted: #6d726d;
+  --line: rgba(12, 14, 12, 0.1);
+  --line-light: rgba(255, 255, 255, 0.14);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-deep: var(--primary-deep);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-light: var(--line-light);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-playfair);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--paper);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--primary) 45%, transparent);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Uppercase gold kicker used above section titles */
+  .eyebrow {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .eyebrow-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .eyebrow-line::before {
+    content: "";
+    height: 1px;
+    width: 2.5rem;
+    background: currentColor;
+  }
+
+  /* Reusable form field styles */
+  .field-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.25rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    padding: 0.8125rem 1rem;
+    font-size: 0.9375rem;
+    color: var(--ink);
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .field::placeholder {
+    color: color-mix(in srgb, var(--muted) 60%, transparent);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent);
+  }
+
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236d726d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.75rem;
+  }
+
+  /* Soft luxury shadow for cards on light backgrounds */
+  .card-shadow {
+    box-shadow: 0 1px 2px rgba(12, 14, 12, 0.04),
+      0 12px 40px -12px rgba(12, 14, 12, 0.12);
+  }
+
+  .card-shadow-dark {
+    box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.55);
+  }
 }
